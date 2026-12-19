@@ -1,0 +1,1492 @@
+[
+  {
+    "subject": "Türk Dili ve Edebiyatı",
+    "exam_group": "TYT / AYT (EA-SÖZ)",
+    "page_start": 4,
+    "page_end": 50,
+    "page_count": 47,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "Genel",
+        "unit": "A) OKUMA (METNİ ANLAMA VE ÇÖZÜMLEME)",
+        "page": 5
+      },
+      {
+        "grade": "Genel",
+        "unit": "1. ŞİİR",
+        "page": 5
+      },
+      {
+        "grade": "Genel",
+        "unit": "2. ÖYKÜLEYİCİ (ANLATMAYA BAĞLI) EDEBÎ METİNLER (Masal/Fabl, Destan, Mesnevi, Hikâye,",
+        "page": 7
+      },
+      {
+        "grade": "Genel",
+        "unit": "3. TİYATRO",
+        "page": 9
+      },
+      {
+        "grade": "Genel",
+        "unit": "4. BİLGİLENDİRİCİ (ÖĞRETİCİ) METİNLER",
+        "page": 10
+      },
+      {
+        "grade": "Genel",
+        "unit": "B) YAZMA",
+        "page": 12
+      },
+      {
+        "grade": "Genel",
+        "unit": "C) SÖZLÜ İLETİŞİM",
+        "page": 13
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "1. ÜNİTE: GİRİŞ",
+        "page": 16
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "2. ÜNİTE: HİKÂYE",
+        "page": 17
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "3. ÜNİTE: ŞİİR",
+        "page": 18
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "4. ÜNİTE: MASAL/FABL",
+        "page": 19
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "5. ÜNİTE: ROMAN",
+        "page": 20
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "6. ÜNİTE: TİYATRO",
+        "page": 21
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "7. ÜNİTE: BİYOGRAFİ/OTOBİYOGRAFİ",
+        "page": 22
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "8.ÜNİTE: MEKTUP/E -POSTA",
+        "page": 23
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9. ÜNİTE: GÜNLÜK/BLOG",
+        "page": 24
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "1. ÜNİTE: GİRİŞ",
+        "page": 25
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "2. ÜNİTE: HİKÂYE",
+        "page": 26
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "3. ÜNİTE: ŞİİR",
+        "page": 27
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "4. ÜNİTE: DESTAN/EFSANE",
+        "page": 28
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "5. ÜNİTE: ROMAN",
+        "page": 29
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "6. ÜNİTE: TİYATRO",
+        "page": 30
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "7. ÜNİTE: ANI (HATIRA)",
+        "page": 31
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "8. ÜNİTE: HABER METNİ",
+        "page": 32
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "9. ÜNİTE: GEZİ YAZISI",
+        "page": 33
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "1. ÜNİTE: GİRİŞ",
+        "page": 34
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "2. ÜNİTE: HİKÂYE",
+        "page": 35
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "3. ÜNİTE: ŞİİR",
+        "page": 36
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "4. ÜNİTE: MAKALE",
+        "page": 37
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "5. ÜNİTE: SOHBET VE FIKRA",
+        "page": 38
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "6. ÜNİTE: ROMAN",
+        "page": 39
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "7. ÜNİTE: TİYATRO",
+        "page": 40
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "8. ÜNİTE: ELEŞTİRİ",
+        "page": 41
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "9. ÜNİTE: MÜLAKAT/RÖPORTAJ",
+        "page": 42
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "1. ÜNİTE: GİRİŞ",
+        "page": 43
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "2. ÜNİTE: HİKÂYE",
+        "page": 44
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "3. ÜNİTE: ŞİİR",
+        "page": 45
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "4. ÜNİTE: ROMAN",
+        "page": 46
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "5. ÜNİTE: TİYATRO",
+        "page": 47
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "6. ÜNİTE: DENEME",
+        "page": 48
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "7. ÜNİTE: SÖYLEV (NUTUK)",
+        "page": 49
+      }
+    ],
+    "kazanim_count": 83,
+    "constraint_count": 5
+  },
+  {
+    "subject": "Din Kültürü ve Ahlak Bilgisi",
+    "exam_group": "TYT / AYT (SÖZ)",
+    "page_start": 51,
+    "page_end": 73,
+    "page_count": 23,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.1. BİLGİ VE İNANÇ",
+        "page": 52
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.2. DİN VE İSLAM",
+        "page": 53
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.3. İSLAM VE İBADET",
+        "page": 54
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.4. GENÇLİK VE DEĞERLER",
+        "page": 55
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.5. GÖNÜL COĞRAFYAMIZ",
+        "page": 56
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.1. ALLAH İNSAN İLİŞKİSİ",
+        "page": 57
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.2. HZ. MUHAMMED VE GENÇLİK",
+        "page": 58
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.3. DİN VE HAYAT",
+        "page": 59
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.4. AHLAKİ TUTUM VE DAVRANIŞLAR",
+        "page": 60
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.5. İSLAM DÜŞÜNCESİNDE İTİKADİ, SİYASİ VE FIKHİ YORUMLAR",
+        "page": 61
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.1. DÜNYA VE AHİRET",
+        "page": 62
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.2. KUR’AN’A GÖRE HZ. MUHAMMED",
+        "page": 63
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.3. KUR’AN’DA BAZI KAVRAMLAR",
+        "page": 64
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.4. İNANÇLA İLGİLİ MESELELER",
+        "page": 65
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.5. YAHUDİLİK VE HIRİSTİYANLIK",
+        "page": 66
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.1. İSLAM VE BİLİM",
+        "page": 67
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.2. ANADOLU’DA İSLAM",
+        "page": 68
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.3. İSLAM DÜŞÜNCESİNDE TASAVVUFİ YORUMLAR",
+        "page": 69
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.4. GÜNCEL DİNÎ MESELELER",
+        "page": 70
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.5. HİNT VE ÇİN DİNLERİ",
+        "page": 72
+      }
+    ],
+    "kazanim_count": 87,
+    "constraint_count": 7
+  },
+  {
+    "subject": "Tarih",
+    "exam_group": "TYT / AYT (EA-SÖZ)",
+    "page_start": 74,
+    "page_end": 94,
+    "page_count": 21,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "1.ÜNİTE: TARİH VE ZAMAN",
+        "page": 75
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "2. ÜNİTE: İNSANLIĞIN İLK DÖNEMLERİ",
+        "page": 75
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "3. ÜNITE: ORTA ÇAĞ’DA DÜNYA",
+        "page": 77
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "4. ÜNİTE: İLK VE ORTA ÇAĞLARDA TÜRK DÜNYASI",
+        "page": 77
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "5. ÜNİTE: İSLAM MEDENİYETİNİN DOĞUŞU",
+        "page": 78
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "6. ÜNİTE: TÜRKLERİN İSLAMİYET’İ KABULÜ VE İLK TÜRK İSLAM DEVLETLERİ",
+        "page": 80
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "1. ÜNİTE: YERLEŞME VE DEVLETLEŞME SÜRECİNDE SELÇUKLU TÜRKİYESİ",
+        "page": 82
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "2. ÜNİTE: BEYLİKTEN DEVLETE OSMANLI SİYASETİ (1302-1453)",
+        "page": 83
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "3. ÜNİTE: DEVLETLEŞME SÜRECİNDE SAVAŞÇILAR VE ASKERLER",
+        "page": 84
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "4. ÜNİTE: BEYLİKTEN DEVLETE OSMANLI MEDENİYETİ",
+        "page": 84
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "5. ÜNİTE: DÜNYA GÜCÜ OSMANLI (1453-1595)",
+        "page": 85
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "6. ÜNİTE: SULTAN VE OSMANLI MERKEZ TEŞKİLATI",
+        "page": 87
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "7. ÜNİTE: KLASİK ÇAĞDA OSMANLI TOPLUM DÜZENİ",
+        "page": 87
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "1. ÜNİTE: DEĞİŞEN DÜNYA DENGELERİ KARŞISINDA OSMANLI SİYASETİ (1595-1774)",
+        "page": 88
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "2. ÜNİTE: DEĞİŞİM ÇAĞINDA AVRUPA VE OSMANLI",
+        "page": 89
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "3. ÜNİTE: DEVRİMLER ÇAĞINDA DEĞİŞEN DEVLET-TOPLUM İLİŞKİLERİ",
+        "page": 90
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "4. ÜNİTE: ULUSLARARASI İLİŞKİLERDE DENGE STRATEJİSİ (1774-1914)",
+        "page": 91
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "5. ÜNİTE: XIX VE XX. YÜZYILDA DEĞİŞEN SOSYO-EKONOMİK HAYAT",
+        "page": 92
+      }
+    ],
+    "kazanim_count": 74,
+    "constraint_count": 2
+  },
+  {
+    "subject": "T.C. İnkılap Tarihi ve Atatürkçülük",
+    "exam_group": "TYT / AYT (EA-SÖZ)",
+    "page_start": 95,
+    "page_end": 103,
+    "page_count": 9,
+    "text_extractable": true,
+    "grades": [],
+    "units": [
+      {
+        "grade": "Genel",
+        "unit": "1. ÜNİTE: 20. YÜZYIL BAŞLARINDA OSMANLI DEVLETİ VE DÜNYA",
+        "page": 96
+      },
+      {
+        "grade": "Genel",
+        "unit": "2. ÜNİTE: MİLLÎ MÜCADELE",
+        "page": 97
+      },
+      {
+        "grade": "Genel",
+        "unit": "3. ÜNİTE: ATATÜRKÇÜLÜK VE TÜRK İNKILABI",
+        "page": 98
+      },
+      {
+        "grade": "Genel",
+        "unit": "4. ÜNİTE: İKİ SAVAŞ ARASINDAKİ DÖNEMDE TÜRKİYE VE DÜNYA",
+        "page": 99
+      },
+      {
+        "grade": "Genel",
+        "unit": "5. ÜNİTE: II. DÜNYA SAVAŞI SÜRECİNDE TÜRKİYE VE DÜNYA",
+        "page": 100
+      },
+      {
+        "grade": "Genel",
+        "unit": "6. ÜNİTE: II. DÜNYA SAVAŞI SONRASINDA TÜRKİYE VE DÜNYA",
+        "page": 100
+      },
+      {
+        "grade": "Genel",
+        "unit": "7. ÜNİTE: TOPLUMSAL DEVRİM ÇAĞINDA DÜNYA VE TÜRKİYE",
+        "page": 101
+      },
+      {
+        "grade": "Genel",
+        "unit": "8. ÜNİTE: 21. YÜZYILIN EŞİĞİNDE TÜRKİYE VE DÜNYA",
+        "page": 102
+      }
+    ],
+    "kazanim_count": 31,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Coğrafya",
+    "exam_group": "TYT / AYT (EA-SÖZ)",
+    "page_start": 104,
+    "page_end": 116,
+    "page_count": 13,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "DOĞAL SİSTEMLER",
+        "page": 105
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "BEŞERÎ SİSTEMLER",
+        "page": 106
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "ÇEVRE VE TOPLUM",
+        "page": 106
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "DOĞAL SİSTEMLER",
+        "page": 107
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "BEŞERİ SİSTEMLER",
+        "page": 108
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "ÇEVRE VE TOPLUM",
+        "page": 109
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "DOĞAL SİSTEMLER",
+        "page": 109
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "BEŞERİ SİSTEMLER",
+        "page": 110
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "ÇEVRE VE TOPLUM",
+        "page": 112
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "BEŞERİ SİSTEMLER",
+        "page": 113
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "ÇEVRE VE TOPLUM",
+        "page": 115
+      }
+    ],
+    "kazanim_count": 124,
+    "constraint_count": 2
+  },
+  {
+    "subject": "Matematik",
+    "exam_group": "TYT / AYT (SAY-EA)",
+    "page_start": 117,
+    "page_end": 147,
+    "page_count": 31,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.1. Mantık",
+        "page": 118
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.2. Kümeler",
+        "page": 118
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.3. Denklemler ve Eşitsizlikler",
+        "page": 120
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.4. Üçgenler",
+        "page": 122
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.5. Veri",
+        "page": 125
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.1. Sayma ve Olasılık",
+        "page": 126
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.2. Fonksiyonlar",
+        "page": 127
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.3. Polinomlar",
+        "page": 128
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.4. İkinci Dereceden Denklemler",
+        "page": 129
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.5. Dörtgenler ve Çokgenler",
+        "page": 130
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.6. Uzay Geometri",
+        "page": 131
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.1. Trigonometri",
+        "page": 132
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.2. Analitik Geometri",
+        "page": 133
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.3. Fonksiyonlarda Uygulamalar",
+        "page": 133
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.4. Denklem ve Eşitsizlik Sistemleri",
+        "page": 134
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.5. Çember ve Daire",
+        "page": 135
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.6. Uzay Geometri",
+        "page": 136
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.7. Olasılık",
+        "page": 136
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.1. Üstel ve Logaritmik Fonksiyonlar",
+        "page": 137
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.2. Diziler",
+        "page": 138
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.3. Trigonometri",
+        "page": 138
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.4. Dönüşümler",
+        "page": 138
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.5. Türev",
+        "page": 139
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.6. İntegral",
+        "page": 140
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.7. Analitik Geometri",
+        "page": 141
+      }
+    ],
+    "kazanim_count": 181,
+    "constraint_count": 38
+  },
+  {
+    "subject": "Fizik",
+    "exam_group": "TYT / AYT (SAY)",
+    "page_start": 148,
+    "page_end": 176,
+    "page_count": 29,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.1. FİZİK BİLİMİNE GİRİŞ",
+        "page": 149
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.2. MADDE VE ÖZELLİKLERİ",
+        "page": 149
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.3. HAREKET VE KUVVET",
+        "page": 150
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.4. ENERJİ",
+        "page": 152
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.5. ISI VE SICAKLIK",
+        "page": 153
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.6. ELEKTROSTATİK",
+        "page": 155
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.1. ELEKTRİK VE MANYETİZMA",
+        "page": 155
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.2. BASINÇ VE KALDIRMA KUVVETİ",
+        "page": 157
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.3. DALGALAR",
+        "page": 158
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.4. OPTİK",
+        "page": 159
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.1. KUVVET VE HAREKET",
+        "page": 162
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.2. ELEKTRİK VE MANYETİZMA",
+        "page": 165
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.1. ÇEMBERSEL HAREKET",
+        "page": 168
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.2. BASİT HARMONİK HAREKET",
+        "page": 170
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.4. ATOM FİZİĞİNE GİRİŞ VE RADYOAKTİVİTE",
+        "page": 171
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.3. DALGA MEKANİĞİ",
+        "page": 171
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.5. MODERN FİZİK",
+        "page": 173
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.6. MODERN FİZİĞİN TEKNOLOJİDEKİ UYGULAMALARI",
+        "page": 174
+      }
+    ],
+    "kazanim_count": 212,
+    "constraint_count": 97
+  },
+  {
+    "subject": "Kimya",
+    "exam_group": "TYT / AYT (SAY)",
+    "page_start": 177,
+    "page_end": 201,
+    "page_count": 25,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.1. KİMYA BİLİMİ",
+        "page": 178
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.2. ATOM VE PERİYODİK SİSTEM",
+        "page": 179
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.3. KİMYASAL TÜRLER ARASI ETKİLEŞİMLER",
+        "page": 180
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.4. MADDENİN HÂLLERİ",
+        "page": 182
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.5. DOĞA VE KİMYA",
+        "page": 183
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.1. KİMYANIN TEMEL KANUNLARI VE KİMYASAL HESAPLAMALAR",
+        "page": 184
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.2. KARIŞIMLAR",
+        "page": 185
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.3. ASİTLER, BAZLAR VE TUZLAR",
+        "page": 186
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.4. KİMYA HER YERDE",
+        "page": 187
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.1. MODERN ATOM TEORİSİ",
+        "page": 189
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.2. GAZLAR",
+        "page": 190
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.3. SIVI ÇÖZELTİLER VE ÇÖZÜNÜRLÜK",
+        "page": 191
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.4. KİMYASAL TEPKİMELERDE ENERJİ",
+        "page": 192
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.5. KİMYASAL TEPKİMELERDE HIZ",
+        "page": 193
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.6. KİMYASAL TEPKİMELERDE DENGE",
+        "page": 193
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.1. KİMYA VE ELEKTRİK",
+        "page": 195
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.2. KARBON KİMYASINA GİRİŞ",
+        "page": 196
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.3. ORGANİK BİLEŞİKLER",
+        "page": 197
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.4. ENERJİ KAYNAKLARI VE BİLİMSEL GELİŞMELER",
+        "page": 199
+      }
+    ],
+    "kazanim_count": 187,
+    "constraint_count": 37
+  },
+  {
+    "subject": "Biyoloji",
+    "exam_group": "TYT / AYT (SAY)",
+    "page_start": 202,
+    "page_end": 221,
+    "page_count": 20,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.1. Yaşam Bilimi Biyoloji",
+        "page": 203
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.2. Hücre",
+        "page": 204
+      },
+      {
+        "grade": "9. Sınıf",
+        "unit": "9.3. Canlılar Dünyası",
+        "page": 205
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.1. Hücre Bölünmeleri",
+        "page": 206
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.2. Kalıtımın Genel İlkeleri",
+        "page": 207
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "10.3. Ekosistem Ekolojisi ve Güncel Çevre Sorunları",
+        "page": 207
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.1. İnsan Fizyolojisi",
+        "page": 210
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "11.2. Komünite ve Popülasyon Ekolojisi",
+        "page": 215
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.2. Canlılarda Enerji Dönüşümleri",
+        "page": 217
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.3. Bitki Biyolojisi",
+        "page": 219
+      },
+      {
+        "grade": "12. Sınıf",
+        "unit": "12.4. Canlılar ve Çevre",
+        "page": 220
+      }
+    ],
+    "kazanim_count": 110,
+    "constraint_count": 34
+  },
+  {
+    "subject": "Felsefe",
+    "exam_group": "TYT / AYT (SÖZ)",
+    "page_start": 222,
+    "page_end": 234,
+    "page_count": 13,
+    "text_extractable": true,
+    "grades": [
+      "10. Sınıf",
+      "11. Sınıf"
+    ],
+    "units": [
+      {
+        "grade": "10. Sınıf",
+        "unit": "ÜNİTE 1: FELSEFEYİ TANIMA",
+        "page": 223
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "ÜNİTE 2: FELSEFE İLE DÜŞÜNME",
+        "page": 224
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "ÜNİTE 3: FELSEFENİN TEMEL KONULARI VE PROBLEMLERİ",
+        "page": 225
+      },
+      {
+        "grade": "10. Sınıf",
+        "unit": "ÜNİTE 4: FELSEFİ OKUMA VE YAZMA",
+        "page": 227
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "ÜNİTE 1: MÖ 6. YÜZYIL-MS 2. YÜZYIL FELSEFESİ",
+        "page": 228
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "ÜNİTE 2: MS 2. YÜZYIL-MS 15. YÜZYIL FELSEFESİ",
+        "page": 229
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "ÜNİTE 3: 15. YÜZYIL-17. YÜZYIL FELSEFESİ",
+        "page": 230
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "ÜNİTE 4: 18. YÜZYIL-19. YÜZYIL FELSEFESİ",
+        "page": 231
+      },
+      {
+        "grade": "11. Sınıf",
+        "unit": "ÜNİTE 5: 20. YÜZYIL FELSEFESİ",
+        "page": 232
+      }
+    ],
+    "kazanim_count": 41,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Mantık",
+    "exam_group": "AYT (SÖZ)",
+    "page_start": 235,
+    "page_end": 237,
+    "page_count": 3,
+    "text_extractable": true,
+    "grades": [],
+    "units": [
+      {
+        "grade": "Genel",
+        "unit": "Mantığın Doğası/Mantığa Giriş",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Mantığın doğru düşünme/mantıklı olma ile ilişkisi",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Aristotelesçi Mantık/Klasik Mantık",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Aristotelesçi Mantıkta/Klasik Mantıkta Kavram ve Terim",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Aristotelesçi Mantıkta/Klasik Mantıkta Önerme",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Önerme çeşitleri/türleri (basit, olumlu, olumsuz, tümel, tikel ve tekil)",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Aristotelesçi Mantıkta/Klasik Mantıkta Çıkarım",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Önermeler Mantığı/Eklemler Mantığı",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Önermelerin doğruluklarının denetlenmesinde doğruluk tablosu/doğruluk çizelgesi",
+        "page": 236
+      },
+      {
+        "grade": "Genel",
+        "unit": "Niceleme/Yüklemler Mantığı",
+        "page": 236
+      }
+    ],
+    "kazanim_count": 4,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Sosyoloji",
+    "exam_group": "AYT (SÖZ)",
+    "page_start": 238,
+    "page_end": 241,
+    "page_count": 4,
+    "text_extractable": true,
+    "grades": [],
+    "units": [
+      {
+        "grade": "Genel",
+        "unit": "Sosyolojinin Doğuşu/Sosyoloji Giriş",
+        "page": 239
+      },
+      {
+        "grade": "Genel",
+        "unit": "Ziya Gökalp, Sabahattin Bey/Prens Sabahattin",
+        "page": 239
+      },
+      {
+        "grade": "Genel",
+        "unit": "Kültür ve Toplumsal Yapı /Toplum ve Kültür/Birey ve Toplum/Toplumsal Yapı",
+        "page": 239
+      }
+    ],
+    "kazanim_count": 0,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Psikoloji",
+    "exam_group": "AYT (SÖZ)",
+    "page_start": 242,
+    "page_end": 244,
+    "page_count": 3,
+    "text_extractable": true,
+    "grades": [],
+    "units": [
+      {
+        "grade": "Genel",
+        "unit": "Psikoloji ile Tanışma/Psikoloji Bilimini Tanıyalım",
+        "page": 243
+      },
+      {
+        "grade": "Genel",
+        "unit": "Gelişimi Anlamak/Psikolojinin Temel Süreçleri",
+        "page": 243
+      },
+      {
+        "grade": "Genel",
+        "unit": "Nasıl Öğreniriz?/Öğrenme, Bellek, Düşünme",
+        "page": 243
+      },
+      {
+        "grade": "Genel",
+        "unit": "Kodlama-depolama-geri getirme/geri çağırma",
+        "page": 243
+      },
+      {
+        "grade": "Genel",
+        "unit": "Bireysel ve Sosyal Uyum/Psikolojinin Temel Süreçleri",
+        "page": 243
+      },
+      {
+        "grade": "Genel",
+        "unit": "Stres ve stres yönetimi/stresle başa çıkma",
+        "page": 243
+      },
+      {
+        "grade": "Genel",
+        "unit": "Olumlu-olumsuz sosyal davranış/olumlu ve etkili iletişim",
+        "page": 243
+      }
+    ],
+    "kazanim_count": 1,
+    "constraint_count": 0
+  },
+  {
+    "subject": "İngilizce",
+    "exam_group": "YDT",
+    "page_start": 245,
+    "page_end": 290,
+    "page_count": 46,
+    "text_extractable": true,
+    "grades": [
+      "9th",
+      "10th",
+      "11th",
+      "11. Sınıf",
+      "12th"
+    ],
+    "units": [
+      {
+        "grade": "9th",
+        "unit": "THEME 1: STUDYING ABROAD",
+        "page": 247
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 2: MY ENVIRONMENT",
+        "page": 248
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 3: MOVIES",
+        "page": 249
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 4: HUMAN IN NATURE",
+        "page": 250
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 5: INSPIRATIONAL PEOPLE",
+        "page": 251
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 6: BRIDGING CULTURES",
+        "page": 252
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 7: WORLD HERITAGE",
+        "page": 253
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 8: EMERGENCY AND HEALTH PROBLEMS",
+        "page": 254
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 9: INVITATIONS AND CELEBRATIONS",
+        "page": 255
+      },
+      {
+        "grade": "9th",
+        "unit": "THEME 10: TELEVISION AND SOCIAL MEDIA",
+        "page": 256
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 1: SCHOOL LIFE",
+        "page": 258
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 2: PLANS",
+        "page": 259
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 3: LEGENDARY FIGURE",
+        "page": 260
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 4: TRADITIONS",
+        "page": 261
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 5: TRAVEL",
+        "page": 262
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 6: HELPFUL TIPS",
+        "page": 263
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 7: FOOD AND FESTIVALS",
+        "page": 264
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 8: DIGITAL ERA",
+        "page": 265
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 9: MODERN HEROES AND HEROINES",
+        "page": 266
+      },
+      {
+        "grade": "10th",
+        "unit": "THEME 10: SHOPPING",
+        "page": 267
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 1: FUTURE JOBS",
+        "page": 269
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 2: HOBBIES AND SKILLS",
+        "page": 270
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 3: HARD TIMES",
+        "page": 271
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 4: WHAT A LIFE",
+        "page": 272
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 5: BACK TO THE PAST",
+        "page": 273
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 6: OPEN YOUR HEART",
+        "page": 274
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 7: FACTS ABOUT TURKEY",
+        "page": 275
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 8: SPORTS",
+        "page": 276
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 9: MY FRIENDS",
+        "page": 277
+      },
+      {
+        "grade": "11th",
+        "unit": "THEME 10: VALUES AND NORMS",
+        "page": 278
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 1: MUSIC",
+        "page": 280
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 2: FRIENDSHIP",
+        "page": 281
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 3: HUMAN RIGHTS",
+        "page": 282
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 4: COMING SOON",
+        "page": 283
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 5: PSYCHOLOGY",
+        "page": 284
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 6: FAVORS",
+        "page": 285
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 7: NEWS STORIES",
+        "page": 286
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 8: ALTERNATIVE ENERGY",
+        "page": 287
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 9: TECHNOLOGY",
+        "page": 288
+      },
+      {
+        "grade": "12th",
+        "unit": "THEME 10: MANNERS",
+        "page": 289
+      }
+    ],
+    "kazanim_count": 288,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Almanca",
+    "exam_group": "YDT",
+    "page_start": 291,
+    "page_end": 322,
+    "page_count": 32,
+    "text_extractable": true,
+    "grades": [
+      "A1",
+      "A2"
+    ],
+    "units": [],
+    "kazanim_count": 0,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Fransızca",
+    "exam_group": "YDT",
+    "page_start": 323,
+    "page_end": 354,
+    "page_count": 32,
+    "text_extractable": true,
+    "grades": [
+      "A1",
+      "A2"
+    ],
+    "units": [],
+    "kazanim_count": 0,
+    "constraint_count": 0
+  },
+  {
+    "subject": "Arapça",
+    "exam_group": "YDT",
+    "page_start": 355,
+    "page_end": 475,
+    "page_count": 121,
+    "text_extractable": true,
+    "grades": [],
+    "units": [],
+    "kazanim_count": 0,
+    "constraint_count": 6
+  },
+  {
+    "subject": "Rusça",
+    "exam_group": "YDT",
+    "page_start": 476,
+    "page_end": 556,
+    "page_count": 81,
+    "text_extractable": true,
+    "grades": [
+      "9. Sınıf",
+      "10. Sınıf",
+      "3. Sınıf",
+      "11. Sınıf",
+      "12. Sınıf"
+    ],
+    "units": [],
+    "kazanim_count": 0,
+    "constraint_count": 0
+  }
+]

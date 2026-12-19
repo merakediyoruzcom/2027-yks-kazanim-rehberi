@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 YKS Pusulası — Semantic Zoom Sunumu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #0f172a 0%, #050816 70%, #02040a 100%);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #world {
+      position: absolute;
+      width: 4000px;
+      height: 4000px;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Subtle star/grid backdrop on canvas */
+    .orbital-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      border: 1px dashed rgba(148, 163, 184, 0.16);
+      pointer-events: none;
+    }
+
+    .orbit-connector {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4000px;
+      height: 4000px;
+      pointer-events: none;
+    }
+
+    /* Sphere Nodes */
+    .node-sphere {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease, transform 0.35s ease;
+    }
+
+    .node-sphere:hover {
+      box-shadow: 0 0 80px rgba(56, 189, 248, 0.32);
+    }
+
+    /* Semantic Zoom Visibility Layers */
+    .macro-view,
+    .detail-layer,
+    .sub-detail-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    /* Default: Macro visible, Detail & Sub-detail strictly hidden */
+    .macro-view {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .detail-layer,
+    .sub-detail-layer {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    /* When zoomed into a Main Sphere (Level 1) */
+    .node-sphere.active-level-1 > .macro-view {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.12);
+    }
+    .node-sphere.active-level-1 > .detail-layer {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* When zoomed into a Micro Node (Level 2) */
+    .node-sphere.active-level-2 > .macro-view {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .node-sphere.active-level-2 > .detail-layer {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .micro-node {
+      position: absolute;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.45s ease, box-shadow 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .node-sphere.active-level-1 .micro-node,
+    .node-sphere.active-level-2 .micro-node.active-micro {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .micro-node:hover {
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.55);
+      transform: scale(1.06);
+    }
+
+    .micro-node.active-micro > .micro-macro {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .micro-node.active-micro > .sub-detail-layer {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .micro-macro {
+      transition: opacity 0.4s ease;
+      text-align: center;
+      padding: 8px;
+    }
+
+    /* Pulse glow on central hub */
+    @keyframes hubPulse {
+      0%, 100% { box-shadow: 0 0 70px rgba(56, 189, 248, 0.28), inset 0 0 40px rgba(56, 189, 248, 0.18); }
+      50% { box-shadow: 0 0 110px rgba(99, 102, 241, 0.45), inset 0 0 60px rgba(99, 102, 241, 0.25); }
+    }
+    .hub-glow {
+      animation: hubPulse 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top-Left Breadcrumb / Title -->
+  <div class="fixed top-5 left-6 z-40 flex items-center gap-3">
+    <button onclick="goToStop(0)" class="px-3.5 py-2 rounded-full bg-slate-900/80 border border-slate-700/70 backdrop-blur-md text-xs font-semibold tracking-wide text-sky-300 hover:bg-slate-800 transition flex items-center gap-2">
+      <span>🧭</span>
+      <span>2027 YKS PUSULASI</span>
+    </button>
+    <span id="breadcrumb" class="text-xs text-slate-400 bg-slate-900/60 px-3 py-1.5 rounded-full border border-slate-800/80 backdrop-blur-md">
+      Katman 0 · Büyük Resim
+    </span>
+  </div>
+
+  <!-- Top-Right Speaker Notes Toggle & Drawer -->
+  <div class="fixed top-5 right-6 z-40 flex flex-col items-end gap-2">
+    <button id="toggleNotesBtn" onclick="toggleNotes()" class="px-3.5 py-2 rounded-full bg-slate-900/80 border border-slate-700/70 backdrop-blur-md text-xs font-semibold text-slate-200 hover:bg-slate-800 transition flex items-center gap-2">
+      <span>📝</span>
+      <span>Konuşmacı Notları</span>
+    </button>
+    <div id="notesPanel" class="w-80 max-w-[88vw] rounded-2xl bg-slate-900/90 border border-slate-700/80 backdrop-blur-xl p-4 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-[-6px]">
+      <div class="flex items-center justify-between mb-2">
+        <span id="notesStepLabel" class="text-[11px] uppercase tracking-wider font-bold text-sky-400">Durak 1 / 10</span>
+        <button onclick="toggleNotes()" class="text-slate-400 hover:text-white text-xs">✕</button>
+      </div>
+      <h3 id="notesTitle" class="text-sm font-bold text-white mb-1.5">2027 YKS Büyük Resmi</h3>
+      <p id="notesBody" class="text-xs leading-relaxed text-slate-300"></p>
+    </div>
+  </div>
+
+  <!-- Viewport & 4000x4000 Semantic Zoom World -->
+  <div id="viewport">
+    <div id="world">
+      <!-- Orbital Guide Rings -->
+      <div class="orbital-ring" style="width: 1450px; height: 1450px;"></div>
+      <div class="orbital-ring" style="width: 2100px; height: 2100px; border-color: rgba(56,189,248,0.08);"></div>
+
+      <!-- SVG Orbit Spokes -->
+      <svg class="orbit-connector" viewBox="0 0 4000 4000" fill="none">
+        <line x1="2000" y1="2000" x2="1280" y2="1480" stroke="rgba(56,189,248,0.22)" stroke-width="2" stroke-dasharray="8 8" />
+        <line x1="2000" y1="2000" x2="2720" y2="1480" stroke="rgba(168,85,247,0.22)" stroke-width="2" stroke-dasharray="8 8" />
+        <line x1="2000" y1="2000" x2="2720" y2="2520" stroke="rgba(16,185,129,0.22)" stroke-width="2" stroke-dasharray="8 8" />
+        <line x1="2000" y1="2000" x2="1280" y2="2520" stroke="rgba(245,158,11,0.22)" stroke-width="2" stroke-dasharray="8 8" />
+      </svg>
+
+      <!-- CENTRAL HUB (2000, 2000) -->
+      <div id="hub" onclick="goToStop(0)" class="node-sphere hub-glow" style="left: 2000px; top: 2000px; width: 460px; height: 460px; background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f172a 70%, #020617 100%); border: 2px solid rgba(56, 189, 248, 0.55);">
+        <div class="macro-view px-8">
+          <div class="text-5xl mb-3">🧭</div>
+          <div class="text-xs uppercase tracking-[0.25em] text-sky-400 font-bold mb-2">MEB TTKB · 17 ARALIK 2026</div>
+          <h1 class="text-4xl font-extrabold tracking-tight text-white leading-tight">2027 YKS<br/>PUSULASI</h1>
+          <p class="mt-3 text-sm text-slate-300 font-medium">18 Ders · 556 Sayfa · 1.423 Kazanım · 228 Kapsam Kısıtı</p>
+        </div>
+      </div>
+
+      <!-- SPHERE 1: SAYISAL (1280, 1480) -->
+      <div id="sphere-say" onclick="goToStop(1)" class="node-sphere" style="left: 1280px; top: 1480px; width: 420px; height: 420px; background: radial-gradient(circle at 30% 30%, rgba(14,165,233,0.26), rgba(15,23,42,0.95)); border: 2px solid rgba(56,189,248,0.6);">
+        <!-- Level 0 Macro -->
+        <div class="macro-view px-6">
+          <div class="text-5xl mb-3">⚛️</div>
+          <h2 class="text-2xl font-extrabold text-sky-200">TYT & AYT<br/>SAYISAL</h2>
+          <span class="mt-2 text-xs uppercase tracking-widest text-sky-400 font-semibold">Mat · Fiz · Kim · Biy</span>
+        </div>
+
+        <!-- Level 1 Detail -->
+        <div class="detail-layer px-10 pb-10">
+          <span class="text-[10px] uppercase tracking-widest text-sky-400 font-bold">4 Ana Ders · 690 Kazanım</span>
+          <h3 class="text-xl font-extrabold text-white mt-1 mb-3">Sayısal Omurga</h3>
+          <div class="grid grid-cols-2 gap-2 w-full max-w-[260px] text-left text-[11px] mb-4">
+            <div class="bg-slate-900/80 border border-sky-500/30 rounded-xl p-2">
+              <div class="font-bold text-sky-300">Matematik</div>
+              <div class="text-slate-400">25 Ünite · 38 Kısıt</div>
+            </div>
+            <div class="bg-slate-900/80 border border-sky-500/30 rounded-xl p-2">
+              <div class="font-bold text-sky-300">Fizik</div>
+              <div class="text-slate-400">18 Ünite · 97 Kısıt</div>
+            </div>
+            <div class="bg-slate-900/80 border border-sky-500/30 rounded-xl p-2">
+              <div class="font-bold text-sky-300">Kimya</div>
+              <div class="text-slate-400">19 Ünite · 37 Kısıt</div>
+            </div>
+            <div class="bg-slate-900/80 border border-sky-500/30 rounded-xl p-2">
+              <div class="font-bold text-sky-300">Biyoloji</div>
+              <div class="text-slate-400">11 Ünite · 34 Kısıt</div>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-400">Derinleşmek için çekirdek kürelere tıklayın ↘</p>
+        </div>
+
+        <!-- Level 2 Micro Node 1A (Fizik & Mat Kısıtları) -->
+        <div id="micro-say-1" onclick="event.stopPropagation(); goToStop(2)" class="micro-node" style="width: 96px; height: 96px; right: 34px; bottom: 40px; background: radial-gradient(circle, rgba(245,158,11,0.35), rgba(15,23,42,0.97)); border: 1.5px solid rgba(251,191,36,0.85);">
+          <div class="micro-macro">
+            <div class="text-base">🚫</div>
+            <div class="text-[8.5px] font-bold text-amber-200 leading-tight">Fiz & Mat<br/>Kısıtları</div>
+          </div>
+          <div class="sub-detail-layer px-4 py-3">
+            <div class="text-[4.6px] uppercase tracking-wider text-amber-400 font-bold">135 Resmi Kısıt</div>
+            <div class="text-[6.2px] font-extrabold text-white mt-0.5 mb-1">Fizik & Mat Sınırları</div>
+            <ul class="text-[4.3px] text-left text-slate-200 space-y-0.5 leading-snug list-disc pl-2">
+              <li><b>Fizik (97):</b> Kum-su, ısıl denge ve kılcallık hesaplarına girilmez.</li>
+              <li><b>Fizik:</b> Entalpi, entropi ve grafik dönüşümleri kapsam dışı.</li>
+              <li><b>Mat (38):</b> En fazla 3 önerme; ispat ve ileri işlem sınırları net.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Level 2 Micro Node 1B (Kimya & Biyoloji Kısıtları) -->
+        <div id="micro-say-2" onclick="event.stopPropagation(); goToStop(3)" class="micro-node" style="width: 96px; height: 96px; left: 34px; bottom: 40px; background: radial-gradient(circle, rgba(16,185,129,0.35), rgba(15,23,42,0.97)); border: 1.5px solid rgba(52,211,153,0.85);">
+          <div class="micro-macro">
+            <div class="text-base">🧬</div>
+            <div class="text-[8.5px] font-bold text-emerald-200 leading-tight">Kim & Biy<br/>Sınırları</div>
+          </div>
+          <div class="sub-detail-layer px-4 py-3">
+            <div class="text-[4.6px] uppercase tracking-wider text-emerald-400 font-bold">71 Resmi Kısıt</div>
+            <div class="text-[6.2px] font-extrabold text-white mt-0.5 mb-1">Kimya & Biyoloji</div>
+            <ul class="text-[4.3px] text-left text-slate-200 space-y-0.5 leading-snug list-disc pl-2">
+              <li><b>Biyoloji (34):</b> ATP ve hormon kimyasal formüllerine girilmez.</li>
+              <li><b>Kimya (37):</b> İlk 20 element ve günlük metaller esas alınır.</li>
+              <li><b>Strateji:</b> Formül ezberi yerine kavram + yorum odaklı çalış.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPHERE 2: SÖZEL & EA (2720, 1480) -->
+      <div id="sphere-soz" onclick="goToStop(4)" class="node-sphere" style="left: 2720px; top: 1480px; width: 420px; height: 420px; background: radial-gradient(circle at 30% 30%, rgba(168,85,247,0.26), rgba(15,23,42,0.95)); border: 2px solid rgba(192,132,252,0.6);">
+        <div class="macro-view px-6">
+          <div class="text-5xl mb-3">📚</div>
+          <h2 class="text-2xl font-extrabold text-purple-200">TYT & AYT<br/>SÖZEL · EA</h2>
+          <span class="mt-2 text-xs uppercase tracking-widest text-purple-400 font-semibold">Edb · Tar · Coğ · Fel</span>
+        </div>
+
+        <div class="detail-layer px-10 pb-10">
+          <span class="text-[10px] uppercase tracking-widest text-purple-400 font-bold">9 Ders · 445 Kazanım</span>
+          <h3 class="text-xl font-extrabold text-white mt-1 mb-3">Sözel & Sosyal Bilimler</h3>
+          <div class="grid grid-cols-2 gap-2 w-full max-w-[260px] text-left text-[11px] mb-4">
+            <div class="bg-slate-900/80 border border-purple-500/30 rounded-xl p-2">
+              <div class="font-bold text-purple-300">Edebiyat</div>
+              <div class="text-slate-400">41 Bölüm · s. 4–50</div>
+            </div>
+            <div class="bg-slate-900/80 border border-purple-500/30 rounded-xl p-2">
+              <div class="font-bold text-purple-300">Tarih & İnkılap</div>
+              <div class="text-slate-400">26 Ünite · 105 Kaz.</div>
+            </div>
+            <div class="bg-slate-900/80 border border-purple-500/30 rounded-xl p-2">
+              <div class="font-bold text-purple-300">Coğrafya</div>
+              <div class="text-slate-400">4 Alan · 124 Kaz.</div>
+            </div>
+            <div class="bg-slate-900/80 border border-purple-500/30 rounded-xl p-2">
+              <div class="font-bold text-purple-300">Felsefe Grubu</div>
+              <div class="text-slate-400">Fel·Man·Sos·Psi + DKAB</div>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-400">Kritik kapsam sınırları için çekirdeğe inin ↘</p>
+        </div>
+
+        <!-- Level 2 Micro Node 2A -->
+        <div id="micro-soz-1" onclick="event.stopPropagation(); goToStop(5)" class="micro-node" style="width: 96px; height: 96px; right: 34px; bottom: 40px; background: radial-gradient(circle, rgba(236,72,153,0.35), rgba(15,23,42,0.97)); border: 1.5px solid rgba(244,114,182,0.85);">
+          <div class="micro-macro">
+            <div class="text-base">✂️</div>
+            <div class="text-[8.5px] font-bold text-pink-200 leading-tight">Sözel<br/>Kısıtları</div>
+          </div>
+          <div class="sub-detail-layer px-4 py-3">
+            <div class="text-[4.6px] uppercase tracking-wider text-pink-400 font-bold">Nokta Atışı Kurallar</div>
+            <div class="text-[6.2px] font-extrabold text-white mt-0.5 mb-1">Neler Çıkmaz?</div>
+            <ul class="text-[4.3px] text-left text-slate-200 space-y-0.5 leading-snug list-disc pl-2">
+              <li><b>Edebiyat:</b> Aruz kalıbı buldurmaya yer verilmez.</li>
+              <li><b>Coğrafya:</b> Alan hesaplarında sadece gerçek alan esas.</li>
+              <li><b>Felsefe Grubu:</b> Mantık, Sosyoloji ve Psikoloji konu matrisiyle sorulur.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPHERE 3: YDT DİLLER (2720, 2520) -->
+      <div id="sphere-ydt" onclick="goToStop(6)" class="node-sphere" style="left: 2720px; top: 2520px; width: 420px; height: 420px; background: radial-gradient(circle at 30% 30%, rgba(16,185,129,0.24), rgba(15,23,42,0.95)); border: 2px solid rgba(52,211,153,0.6);">
+        <div class="macro-view px-6">
+          <div class="text-5xl mb-3">🌍</div>
+          <h2 class="text-2xl font-extrabold text-emerald-200">YDT<br/>YABANCI DİL</h2>
+          <span class="mt-2 text-xs uppercase tracking-widest text-emerald-400 font-semibold">5 Dil · CEFR A1–B2</span>
+        </div>
+
+        <div class="detail-layer px-10 pb-10">
+          <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">s. 245–556 · 312 Sayfa</span>
+          <h3 class="text-xl font-extrabold text-white mt-1 mb-3">Yabancı Dil Testi</h3>
+          <div class="grid grid-cols-2 gap-2 w-full max-w-[260px] text-left text-[11px] mb-4">
+            <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2">
+              <div class="font-bold text-emerald-300">İngilizce</div>
+              <div class="text-slate-400">40 Tema · 288 Kaz.</div>
+            </div>
+            <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2">
+              <div class="font-bold text-emerald-300">Almanca / Fran.</div>
+              <div class="text-slate-400">CEFR A1–B2 Çerçeve</div>
+            </div>
+            <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2">
+              <div class="font-bold text-emerald-300">Arapça</div>
+              <div class="text-slate-400">s. 355–475 (PDF)</div>
+            </div>
+            <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-2">
+              <div class="font-bold text-emerald-300">Rusça</div>
+              <div class="text-slate-400">s. 476–556 (9–12)</div>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-400">CEFR beceri çekirdeğine inin ↘</p>
+        </div>
+
+        <!-- Level 2 Micro Node 3A -->
+        <div id="micro-ydt-1" onclick="event.stopPropagation(); goToStop(7)" class="micro-node" style="width: 96px; height: 96px; right: 34px; bottom: 40px; background: radial-gradient(circle, rgba(20,184,166,0.35), rgba(15,23,42,0.97)); border: 1.5px solid rgba(45,212,191,0.85);">
+          <div class="micro-macro">
+            <div class="text-base">🎯</div>
+            <div class="text-[8.5px] font-bold text-teal-200 leading-tight">CEFR<br/>A1–B2</div>
+          </div>
+          <div class="sub-detail-layer px-4 py-3">
+            <div class="text-[4.6px] uppercase tracking-wider text-teal-400 font-bold">ADOÇP Standartları</div>
+            <div class="text-[6.2px] font-extrabold text-white mt-0.5 mb-1">YDT Odak Alanı</div>
+            <ul class="text-[4.3px] text-left text-slate-200 space-y-0.5 leading-snug list-disc pl-2">
+              <li>9. Sınıf A1–A2'den 12. Sınıfta B2 okuma düzeyine yükselir.</li>
+              <li>İngilizce kılavuzda 40 tema ve 288 açık kazanım yer alır.</li>
+              <li>Okuduğunu anlama + bağlamsal kelime bilgisi belirleyicidir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPHERE 4: 24 HAFTALIK PLAN (1280, 2520) -->
+      <div id="sphere-plan" onclick="goToStop(8)" class="node-sphere" style="left: 1280px; top: 2520px; width: 420px; height: 420px; background: radial-gradient(circle at 30% 30%, rgba(245,158,11,0.24), rgba(15,23,42,0.95)); border: 2px solid rgba(251,191,36,0.6);">
+        <div class="macro-view px-6">
+          <div class="text-5xl mb-3">🗓️</div>
+          <h2 class="text-2xl font-extrabold text-amber-200">24 HAFTALIK<br/>YOL HARİTASI</h2>
+          <span class="mt-2 text-xs uppercase tracking-widest text-amber-400 font-semibold">Ara 2026 → Haz 2027</span>
+        </div>
+
+        <div class="detail-layer px-10 pb-10">
+          <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">4 Stratejik Faz</span>
+          <h3 class="text-xl font-extrabold text-white mt-1 mb-3">2027 YKS Takvimi</h3>
+          <div class="space-y-1.5 w-full max-w-[265px] text-left text-[10.5px] mb-3">
+            <div class="bg-slate-900/80 border border-amber-500/30 rounded-lg px-2.5 py-1.5 flex justify-between">
+              <span class="font-bold text-amber-300">Faz 1 (H1–8)</span><span class="text-slate-300">TYT 9–10. Sınıf Temeli</span>
+            </div>
+            <div class="bg-slate-900/80 border border-amber-500/30 rounded-lg px-2.5 py-1.5 flex justify-between">
+              <span class="font-bold text-amber-300">Faz 2 (H9–16)</span><span class="text-slate-300">AYT / YDT 11–12 Derinleşme</span>
+            </div>
+            <div class="bg-slate-900/80 border border-amber-500/30 rounded-lg px-2.5 py-1.5 flex justify-between">
+              <span class="font-bold text-amber-300">Faz 3 (H17–20)</span><span class="text-slate-300">Kısıt Filtresi & Eksik Kapatma</span>
+            </div>
+            <div class="bg-slate-900/80 border border-amber-500/30 rounded-lg px-2.5 py-1.5 flex justify-between">
+              <span class="font-bold text-amber-300">Faz 4 (H21–24)</span><span class="text-slate-300">Tam Süreli Sınav Provası</span>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-400">Altın kural için çekirdeğe inin ↘</p>
+        </div>
+
+        <!-- Level 2 Micro Node 4A -->
+        <div id="micro-plan-1" onclick="event.stopPropagation(); goToStop(9)" class="micro-node" style="width: 96px; height: 96px; right: 34px; bottom: 40px; background: radial-gradient(circle, rgba(249,115,22,0.38), rgba(15,23,42,0.97)); border: 1.5px solid rgba(251,146,60,0.85);">
+          <div class="micro-macro">
+            <div class="text-base">🏆</div>
+            <div class="text-[8.5px] font-bold text-orange-200 leading-tight">Altın<br/>Kural</div>
+          </div>
+          <div class="sub-detail-layer px-4 py-3">
+            <div class="text-[4.6px] uppercase tracking-wider text-orange-400 font-bold">Zaman Yönetimi</div>
+            <div class="text-[6.2px] font-extrabold text-white mt-0.5 mb-1">228 Kısıt Avantajı</div>
+            <ul class="text-[4.3px] text-left text-slate-200 space-y-0.5 leading-snug list-disc pl-2">
+              <li>Eski soru bankalarındaki kapsam dışı soruları ele.</li>
+              <li>Her ünite öncesi <b>02_sinav_kapsami_kisitlari.md</b> dosyasını aç.</li>
+              <li>Haftalık <b>03_konu_takip_listesi.md</b> kutucuklarını işaretle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Navigation HUD -->
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 px-4 py-2.5 rounded-full bg-slate-900/85 border border-slate-700/80 backdrop-blur-xl shadow-2xl">
+    <button onclick="prevStop()" title="Önceki (←)" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-sky-600 text-slate-200 flex items-center justify-center transition text-sm">←</button>
+    <div id="dots" class="flex items-center gap-1.5 px-1"></div>
+    <button onclick="nextStop()" title="Sonraki (→ veya Space)" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-sky-600 text-slate-200 flex items-center justify-center transition text-sm">→</button>
+    <div class="w-px h-5 bg-slate-700 mx-1"></div>
+    <button onclick="goToStop(0)" title="Merkeze Dön (ESC)" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 transition">ESC</button>
+  </div>
+
+  <script>
+    const stops = [
+      {
+        id: 'overview',
+        x: 2000, y: 2000, scale: 0.48,
+        level: 0, sphereId: null, microId: null,
+        crumb: 'Katman 0 · Büyük Resim',
+        title: '2027 YKS Büyük Resmi',
+        notes: 'MEB Talim ve Terbiye Kurulu Başkanlığı tarafından 17 Aralık 2026’da yayımlanan 556 sayfalık resmi kılavuz; 18 dersi, 1.423 ayrıştırılmış kazanımı ve 228 sınav kapsamı kısıtını içeriyor. İleri tuşuna (→) veya herhangi bir yörünge küresine tıklayarak içeri dalabilirsiniz.'
+      },
+      {
+        id: 'say-main',
+        x: 1280, y: 1480, scale: 1.55,
+        level: 1, sphereId: 'sphere-say', microId: null,
+        crumb: 'Katman 1 · TYT & AYT Sayısal',
+        title: 'Sayısal Omurga (690 Kazanım)',
+        notes: 'Matematik (181), Fizik (212), Kimya (187) ve Biyoloji (110) toplam 690 kazanımla kılavuzun en yoğun teknik bloğunu oluşturur. Ancak bu 4 derste tam 206 resmi kapsam kısıtı bulunur — yani neye çalışmayacağınız en az neye çalışacağınız kadar kritiktir.'
+      },
+      {
+        id: 'say-micro-1',
+        x: 1280 + 128, y: 1480 + 122, scale: 4.8,
+        level: 2, sphereId: 'sphere-say', microId: 'micro-say-1',
+        crumb: 'Katman 2 · Fizik & Matematik Kısıtları',
+        title: 'Fizik (97) & Matematik (38) Kısıtları',
+        notes: 'Kılavuzda en çok "matematiksel hesaplamalara girilmez" uyarısı Fizik dersinde (97 madde) yer alır. Kum-su, ısıl denge, adezyon-kohezyon, entalpi-entropi ve grafik dönüşümü hesaplamaları kapsam dışıdır. Matematikte ise önerme sayısı ve ispat sınırları açıkça çizilmiştir.'
+      },
+      {
+        id: 'say-micro-2',
+        x: 1280 - 128, y: 1480 + 122, scale: 4.8,
+        level: 2, sphereId: 'sphere-say', microId: 'micro-say-2',
+        crumb: 'Katman 2 · Kimya & Biyoloji Sınırları',
+        title: 'Kimya (37) & Biyoloji (34) Sınırları',
+        notes: 'Biyolojide ATP ve hormonların kimyasal formüllerine girilmez; işlev ve sistem ilişkisi sorgulanır. Kimyada periyodik tabloda ilk 20 element ve yaygın metaller merkeze alınır. Detaylı 71 kısıtın tamamı 02_sinav_kapsami_kisitlari.md dosyasında listelenmiştir.'
+      },
+      {
+        id: 'soz-main',
+        x: 2720, y: 1480, scale: 1.55,
+        level: 1, sphereId: 'sphere-soz', microId: null,
+        crumb: 'Katman 1 · TYT & AYT Sözel / EA',
+        title: 'Sözel & Eşit Ağırlık Bloğu',
+        notes: 'Türk Dili ve Edebiyatı (41 bölüm), Tarih (18 ünite), T.C. İnkılap Tarihi (8 ünite), Coğrafya (124 kazanım), Din Kültürü (20 ünite) ile Felsefe, Mantık, Sosyoloji ve Psikoloji derslerini kapsar.'
+      },
+      {
+        id: 'soz-micro-1',
+        x: 2720 + 128, y: 1480 + 122, scale: 4.8,
+        level: 2, sphereId: 'sphere-soz', microId: 'micro-soz-1',
+        crumb: 'Katman 2 · Sözel Kritik Sınırlar',
+        title: 'Sözel Derslerde Nokta Atışı Kurallar',
+        notes: 'Türk Dili ve Edebiyatında aruz ölçüsünün mantığı anlatılır ancak aruz kalıbı buldurmaya yer verilmez. Coğrafyada alan hesaplamaları sadece gerçek alanla sınırlıdır. Mantık, Sosyoloji ve Psikoloji doğrudan konu matrisi üzerinden değerlendirilir.'
+      },
+      {
+        id: 'ydt-main',
+        x: 2720, y: 2520, scale: 1.55,
+        level: 1, sphereId: 'sphere-ydt', microId: null,
+        crumb: 'Katman 1 · YDT Yabancı Diller',
+        title: 'YDT: 5 Dil ve 312 Sayfa',
+        notes: 'Kılavuzun yarısından fazlası (s. 245–556) YDT dillerine ayrılmıştır: İngilizce (40 tema, 288 kazanım), Almanca, Fransızca, Arapça ve Rusça. Tüm programlar Avrupa Dilleri Ortak Çerçeve Programı (CEFR) A1–B2 skalasına oturur.'
+      },
+      {
+        id: 'ydt-micro-1',
+        x: 2720 + 128, y: 2520 + 122, scale: 4.8,
+        level: 2, sphereId: 'sphere-ydt', microId: 'micro-ydt-1',
+        crumb: 'Katman 2 · CEFR A1–B2 Haritası',
+        title: 'YDT Stratejik Odak',
+        notes: 'İngilizce programında 9. sınıftan 12. sınıfa 40 tematik ünite düzenli bir CEFR A1 → B2 tırmanışı sunar. Not: PDF’teki Arapça bölümü (s. 355–475) eski tip font kodlaması nedeniyle görsel PDF üzerinden incelenmelidir.'
+      },
+      {
+        id: 'plan-main',
+        x: 1280, y: 2520, scale: 1.55,
+        level: 1, sphereId: 'sphere-plan', microId: null,
+        crumb: 'Katman 1 · 24 Haftalık Yol Haritası',
+        title: 'Aralık 2026 → Haziran 2027 Planı',
+        notes: '24 haftalık yol haritası 4 faza bölünmüştür: İlk 8 hafta TYT 9–10. sınıf temeli, 9–16. haftalar AYT/YDT 11–12. sınıf derinleşmesi, 17–20. haftalar kısıt filtresiyle eksik kapatma, son 4 hafta ise tam süreli deneme provası.'
+      },
+      {
+        id: 'plan-micro-1',
+        x: 1280 + 128, y: 2520 + 122, scale: 4.8,
+        level: 2, sphereId: 'sphere-plan', microId: 'micro-plan-1',
+        crumb: 'Katman 2 · 228 Kısıt Avantajı',
+        title: 'Altın Kural: Önce Kısıtları Ele',
+        notes: 'Piyasadaki eski soru bankaları müfredat dışı hesaplama ve detaylar içerebilir. Her üniteye başlamadan önce oluşturulan kısıt raporunu kontrol ederek gereksiz yükü eleyin ve konu takip listesini haftalık işaretleyin. (ESC ile büyük resme dönebilirsiniz.)'
+      }
+    ];
+
+    let currentIndex = 0;
+    let notesOpen = false;
+
+    const world = document.getElementById('world');
+    const breadcrumb = document.getElementById('breadcrumb');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesStepLabel = document.getElementById('notesStepLabel');
+    const notesTitle = document.getElementById('notesTitle');
+    const notesBody = document.getElementById('notesBody');
+    const dotsContainer = document.getElementById('dots');
+
+    // Render step dots
+    stops.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 bg-slate-600 hover:bg-sky-400';
+      btn.title = `${idx + 1}. ${s.title}`;
+      btn.onclick = () => goToStop(idx);
+      dotsContainer.appendChild(btn);
+    });
+
+    function updateCamera() {
+      const stop = stops[currentIndex];
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // Responsive scale factor so overview fits nicely on any screen
+      const minDim = Math.min(vw, vh);
+      const baseFit = minDim / 1050;
+      const effectiveScale = stop.scale * Math.max(0.65, Math.min(1.25, baseFit));
+
+      const tx = vw / 2 - stop.x * effectiveScale;
+      const ty = vh / 2 - stop.y * effectiveScale;
+
+      world.style.transform = `translate(${tx}px, ${ty}px) scale(${effectiveScale})`;
+
+      // Update Semantic Zoom classes
+      document.querySelectorAll('.node-sphere').forEach(el => {
+        el.classList.remove('active-level-1', 'active-level-2');
+      });
+      document.querySelectorAll('.micro-node').forEach(el => {
+        el.classList.remove('active-micro');
+      });
+
+      if (stop.sphereId) {
+        const sp = document.getElementById(stop.sphereId);
+        if (sp) {
+          sp.classList.add(stop.level === 2 ? 'active-level-2' : 'active-level-1');
+        }
+      }
+      if (stop.microId) {
+        const mc = document.getElementById(stop.microId);
+        if (mc) mc.classList.add('active-micro');
+      }
+
+      // Update HUD & Speaker Notes
+      breadcrumb.textContent = stop.crumb;
+      notesStepLabel.textContent = `Durak ${currentIndex + 1} / ${stops.length}`;
+      notesTitle.textContent = stop.title;
+      notesBody.textContent = stop.notes;
+
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        if (idx === currentIndex) {
+          dot.className = 'w-6 h-2.5 rounded-full transition-all duration-300 bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 bg-slate-600 hover:bg-sky-400';
+        }
+      });
+    }
+
+    function goToStop(idx) {
+      currentIndex = Math.max(0, Math.min(stops.length - 1, idx));
+      updateCamera();
+    }
+
+    function nextStop() {
+      currentIndex = (currentIndex + 1) % stops.length;
+      updateCamera();
+    }
+
+    function prevStop() {
+      currentIndex = (currentIndex - 1 + stops.length) % stops.length;
+      updateCamera();
+    }
+
+    function toggleNotes() {
+      notesOpen = !notesOpen;
+      if (notesOpen) {
+        notesPanel.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-6px]');
+        notesPanel.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        notesPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-6px]');
+        notesPanel.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextStop();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevStop();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        goToStop(0);
+      }
+    });
+
+    window.addEventListener('resize', updateCamera);
+
+    // Initialize
+    updateCamera();
+  </script>
+</body>
+</html>
